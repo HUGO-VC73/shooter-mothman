@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica Videojuego | Motor Web | Hugo Vallina Carril</title>
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+</head>
+
+<body>
+	<!--ESCENA PARA VR -->
+    <a-scene>
+		<!-- ASSETS -->
+        <a-assets>
+            <img src="TEXTURAS/MOTHMAN.png" id="MONSTRUOS">
+            <a-asset-item id="modelo3d-ARMA" src="RIFLE/scene.gltf"></a-asset-item>
+            <a-asset-item id="modelo3d-SUELO" src="BOSQUE/scene.gltf"></a-asset-item>
+        </a-assets>
+		<!-- CIELO -->
+        <a-sky src="TEXTURAS/CIELO_NOCHE.jpg"></a-sky>
+        <!-- ETIQUETAS -->
+        <a-entity gltf-model="#modelo3d-SUELO" position="0 0 0" scale="2 2 2"></a-entity>
+        <!-- LUZ -->
+        <a-light type="ambient" intensity="1.5"></a-light>
+		<!-- CREAMOS ENTIDADES DE ÓRBITAS EN LA QUE SE UBICARÁN LOS METEORITOS -->
+        <a-entity class="orbit" position="3 17 11" rotation="0 0 0"
+            animation="property: rotation; to: 0 360 360; loop: true; dur: 40000;  easing: linear">
+        </a-entity>
+        <a-entity class="orbit" position="3 14 11" rotation="0 0 -45"
+            animation="property: rotation; to: 0 -360 0; loop: true; dur: 30000; easing: linear">
+        </a-entity>
+        <a-entity class="orbit" position="3 15 11" rotation="0 0 -90"
+            animation="property: rotation; to: 0 360 360; loop: true; dur: 20000; easing: linear">
+        </a-entity>
+        <a-entity class="orbit" position="3 16 11" rotation="0 0 -120"
+            animation="property: rotation; to: 360 -360 0; loop: true; dur: 50000; easing: linear">
+        </a-entity>
+		<!-- CAMARA -->
+        <a-entity camera look-controls position="3 14 11">
+            <!-- TEXTO -->
+            <a-text value="0 CRIATURAS ELIMINADAS" color="white" position="0 -0.1 -1" width="1" align="center"></a-text>
+            <!-- ELEMENTO CURSOR PARA CREAR INTERACCIÓN CON METEORITOS (FUSE = CUANDO ESTÉ EN UN ELEMENTO)-->
+            <a-entity cursor="fuse: true; fuseTimeout: 100" position="0 0 -1" raycaster="objects: .monster"
+                geometry="primitive: ring; radiusInner: 0.02; radiusOuter: 0.03" material="shader: flat"></a-entity>
+            <a-entity data-brackets-id="1023" gltf-model="RIFLE/scene.gltf" position="0.19436 -0.26535 -0.16042" scale="1.02 0.95 0.67"></a-entity>
+        </a-entity>
+    </a-scene>
+    <script src="script.js"></script>
+</body>
+</html>
